@@ -4,7 +4,25 @@ All notable changes for each stable release of **NovaNET - Network & Diagnostic 
 
 ---
 
-## v2.4.1 (Latest Stable)
+## v2.5.3 (Latest Stable)
+- **Pushed / Released:** `2026-12-09T21:24:50Z` (UTC)
+- **Asset:** `NovaNET_stable - 2.5.3.bat`
+
+### New Features (Since v2.4.1)
+- **`[3]` → `[V]` Visual ASCII Network Topology Map:** Renders a hub-and-spoke ASCII network diagram right inside the Network Devices Sweeper using pure UTF-8 box-drawing icons (`PC`, `Laptop`, `Phone`, `Router [GW]`, `Server / AI Rig`, and orange `? Unknown`), up to 4 cards per row (84 columns max, fits non-fullscreen terminals). Includes **`[T]` Live Device Tagging** to assign names/icon keywords and immediately pin them to Favorites + redraw the map.
+- **`[3]` → `[D]` Deep Host Fingerprint (Nmap-Style, Zero-Dependency `.NET`):** Deep-scans a single host ID or all discovered `/24` hosts using:
+  - **NetBIOS Name Service (`UDP 137` NBSTAT):** Extracts Windows/Samba computer names even without router PTR records.
+  - **mDNS / Bonjour (`UDP 5353` PTR):** Extracts `.local` hostnames from Android, iOS, macOS, and Linux/Avahi devices.
+  - **ICMP TTL OS Heuristics (`PingReply.Options.Ttl`):** Classifies `128` (Windows), `64` (Linux/iOS/Android/macOS/Router), and `255` (Network Appliance).
+  - **17-Port Async Service & Banner Grabbing:** Probes high-signal ports (`22` SSH banner, `53` DNS, `80`/`8080` HTTP `<title>` & `Server:` header, `135`/`445`/`3389` Windows SMB/RPC/RDP, `548`/`7000` macOS/AirPlay, `631`/`9100` Printers, `5555`/`8008` Android/Cast, `62078` Apple iOS `lockdownd`, `8188`/`11434` Local AI) and auto-enriches the sweep cache for `[V]` Visual Map.
+- **`[D]` Raw IPv4 Packet Sniffer — Live Hostname Resolution:** Replaces known IPs in Source/Destination columns with their hostnames highlighted in **bright purple (`%C_SUBHDR%`)** (preserving `:port` alignment), sourced with zero per-packet lag from local `$env:COMPUTERNAME`, saved Favorites, the `[3]` sweep cache, and Windows' DNS resolver cache (`Get-DnsClientCache`). The optional traffic filter now matches both raw `IP:port` and resolved `Hostname:port`.
+
+### Fixes & Improvements
+- **Favorites Hostname Sync & Editing:** `[3]` Network Devices Sweeper now overlays your saved `favorites.txt` labels directly into the Hostname column, `[V]` Visual Map preserves custom gateway names (e.g., `Virgin Hub [GW]`), and Favorites Manager (`[M]` → `[P] Edit/Rename #`) now lets you edit both friendly names and target IPs with hardened batch validation guards.
+
+---
+
+## v2.4.1 (Stable)
 - **Pushed / Released:** `2026-12-09T19:35:40Z` (UTC)
 - **Asset:** `NovaNET_stable - 2.4.1.bat`
 
