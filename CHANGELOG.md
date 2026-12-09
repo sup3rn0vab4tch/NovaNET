@@ -4,7 +4,33 @@ All notable changes for each stable release of **NovaNET - Network & Diagnostic 
 
 ---
 
-## v2.3.0 (Latest Stable)
+## v2.4.1 (Latest Stable)
+- **Pushed / Released:** `2026-12-09T19:35:40Z` (UTC)
+- **Asset:** `NovaNET_stable - 2.4.1.bat`
+
+### New Features & Major Upgrades (Since v2.3.0)
+- **`[3]` Network Devices Sweeper (Replaces Passive ARP Scan):** Fires 254 concurrent async `.NET` `Ping.SendPingAsync` probes across the active (or custom) `/24` subnet to populate the kernel ARP table even for ICMP-blocked Windows hosts, runs parallel reverse-DNS (`Task.WaitAll`), performs built-in OUI hardware vendor lookup + Locally Administered Bit (`0x02`) randomized MAC detection (`Private (Random)`), and adds one-key **`[F]` Save to Favorites** and **`[W]` Wake-on-LAN (`WoL`)** 102-byte UDP `9/7` Magic Packet broadcasting (by sweep ID, saved Favorite, or raw MAC).
+- **Persistent Favorites System (`%USERPROFILE%\NovaNET_Backups\favorites.txt`):** Integrated into every target IP/hostname prompt (`[6]` Live Monitor, `[7]` Local AI Probe, `[8]` LAN Sender & Jitter Burst, `[B]` Port Sweeper). Displays pinned Favorites (`[PIN]`) on top and auto-remembers recent custom targets in `<5ms` pure batch, with an inline **`[M]` Favorites Manager** (Add/Pin, Rename, Delete, Clear Recents).
+- **`[A]` NovaNET x HALO - AI Agent Watchdog (Cloud + LAN Upgrade):**
+  - **Live Cloud & Agent Connection Detector:** Correlates active TCP sockets against Windows' DNS resolver cache (`Get-DnsClientCache`) and process signatures to flag live connections for **Gemini / Antigravity**, **ChatGPT / OpenAI**, **Claude / Anthropic**, **Qwen / Alibaba**, **Flux / Diffusion Hubs** (`bfl.ai`, `huggingface`, `civitai`, `replicate`), **DeepSeek / Grok / Perplexity / Cursor / Copilot**, and local/LAN nodes.
+  - **On-Demand `[N]` LAN Network AI Agent Sweep:** Scans active `/24` LAN neighbors + local host + saved Favorites across 10 AI ports (`11434`, `1234`, `9931`, `8080`, `8000`, `5000`, `5001`, `3000`, `8188`, `7860`) in parallel and fingerprints `/api/ps`, `/api/tags`, `/v1/models`, `/system_stats`, and `/sdapi/v1/options` to report loaded models on the network.
+  - Added port `5001` (KoboldCPP) and expanded AI runtime process tracking (`antigravity`, `language_server`, `claude`, `chatgpt`, `kobold`, `cursor`).
+
+### Performance Optimizations
+- **Bulk CIM Adapter Queries (`[1]`, `[4]`, `:CREATE_SNAPSHOT`):** Replaced N+1 per-adapter `Get-NetIPAddress`/`Get-NetRoute`/`Get-DnsClientServerAddress` loops with bulk queries filtered in memory (~45x faster).
+- **Projected Hardware WMI Queries (`[2]`):** Added `-Property` projections to all `Get-CimInstance` calls (eliminating `Win32_Processor`'s ~1.4s `LoadPercentage` stall).
+- **Targeted Firewall Queries (`[B]`):** Replaced unfiltered `Get-NetFirewallRule | Where-Object` scans with server-side `-Name` / `-DisplayName` filters (~11x faster) and cached `Get-Process` lookups.
+- **Parallel Async Scans (`[7]` & `[B]`):** Parallelized `[7]` AI port discovery into a single 350ms batch and added early-exit batch completion polling in `[B]` Port Sweeper.
+- **Lighter Batch Helpers:** Shared `%TEMP%\novanet_sleep.vbs`, faster `:DOT_ANIM` tick (`65ms` → `40ms`), and in-process `:PRINT_ERR` & `:VALIDATE_PORT` subroutines (eliminating `cmd /v:off` subprocess spawns).
+
+### Bug Fixes & UI Polish
+- **`[9]` Active GPU Detection Fix:** Fixed stale Windows display-class registry ghost keys (e.g., previously installed GPUs at `0000`) by cross-checking live `Win32_VideoController` `PNPDeviceID` against `CurrentControlSet` registry entries, safely decoding `qwMemorySize` as both `int64` and `byte[]`, and tuning the shared-RAM spillover alert threshold.
+- **Batch Delayed Expansion & Metachar Safety:** Wrapped all 30 generated `.ps1` blocks in `setlocal DisableDelayedExpansion` / `endlocal` (preventing `!` stripping), fixed an unescaped `|` in `[7]`'s Ollama `$ctxTag`, ensured `network_state.json` always serializes as an array, and disposed `Ping`/`WebClient` instances in `finally` blocks.
+- **UI, Window & Color Consistency:** Removed forced fullscreen maximization at startup, aligned the **NovaNET** ASCII banner to exact 76-column symmetry with the title headers, standardized all submenu option keys (`C_SUBHDR` + `C_PURPLE`), return/pause prompts (`C_PINK`), `[5]` Speed Test result colors, `[C]` Restore Point columns, and polished main menu labels (`[2]`, `[3]`, `[6]`, `[8]`, `[A]`).
+
+---
+
+## v2.3.0 (Stable)
 - **Pushed / Released:** `2026-12-09T18:52:23Z` (UTC)
 - **Asset:** `NovaNET_stable - 2.3.0.bat`
 
