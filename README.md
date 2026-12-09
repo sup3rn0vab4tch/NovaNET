@@ -1,8 +1,8 @@
 # NovaNET - Network & Diagnostic Tool
 
-Zero-dependency Windows 10/11 network configuration, diagnostics, local AI endpoint probing, and hardware/VRAM monitoring toolbox — written in Windows Batch + PowerShell.
+Zero-dependency Windows 10/11 network configuration, diagnostics, local AI endpoint probing, and hardware/VRAM monitoring toolbox written in Windows Batch & PowerShell.
 
-Developed by **SuperNova**.
+Developed by **SuperNova**
 
 ## Releases
 Download the latest stable `.bat` release from the **[Releases](../../releases)** page:
