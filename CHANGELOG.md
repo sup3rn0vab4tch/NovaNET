@@ -4,6 +4,26 @@ All notable changes for each stable release of **NovaNET - Network & Diagnostic 
 
 ---
 
+## v2.5.3-android (Android Edition — Stable APK)
+- **Pushed / Released:** `2026-12-09T22:29:00Z` (UTC)
+- **Asset:** `NovaNET_android_stable - 2.5.3.apk` (Android 8.0+ / API 26+, no root required)
+
+### Highlights & Native Android Modules
+- **Native Kotlin + Jetpack Compose Neon UI:** Authentic dark NovaNET TrueColor palette, monospace terminal layout, custom launcher icon, and **SuperNova** credits.
+- **`[1]` IP / Wi-Fi Adapter Info:** Active transport, IPv4/CIDR, IPv6, default gateway, DNS servers, Wi-Fi link speed, frequency, and RSSI dBm.
+- **`[2]` Device Specs & Storage:** SoC/hardware, Android version/API, CPU cores/ABIs, RAM & Storage progress bars, and battery level/temp/voltage telemetry.
+- **`[3]` Active `/24` Network Devices Sweeper:** Concurrent LAN sweeper with **`[V]` Visual Network Topology Map** (tap any node to rename/tag & pin), **`[D]` Deep Host Fingerprinter** (NetBIOS `UDP 137`, mDNS `UDP 5353`, 19-port async service & SSH/HTTP banner grabs), and **`[W]` Wake-on-LAN** (`UDP 9/7`).
+- **`[4]`–`[6]` Diagnostics, Bandwidth & Live Graphs:** Connectivity audit (gateway/DNS/HTTPS), Cloudflare 25 MB DL / 10 MB UL speed test, and a real-time 24-column Compose Canvas dual graph for ICMP/TCP latency + live device `TrafficStats` Mbps.
+- **`[7]` Local AI API Probe & `[A]` LAN AI Agent Sweep:** Probes 10 standard AI ports (`Ollama/Qwen`, `ComfyUI/Flux`, `LM Studio`, `vLLM`, `llama.cpp`, `HALO`, `Forge/A1111`, `Open WebUI`, `KoboldCPP`) with live `/v1/chat/completions` TTFT & `tok/s` benchmarking.
+- **`[8]` LAN Peer Throughput (`TCP 52010`) & Jitter Burst:** Wire-compatible `[S]` 64 MB Sender and `[L]` 45s Receiver for direct Android ↔ Windows ↔ Linux NovaNET LAN benchmarks, plus 20-packet jitter/loss testing.
+- **`[B]` Port Sweeper & TCP Listener + `[F]` Favorites Vault:** Async 32-port quick / custom-range port scanner, live TCP listener (ports `1025–65535`), and persistent Favorites target chips across all modules.
+
+### Sideloading & Android Limitations
+- **Google Play Protect Notice:** Because this APK is sideloaded directly from GitHub rather than the Google Play Store, **Google Play Protect will block the install**. Tap **More details** / **More options** → **Install anyway**.
+- **Android Sandbox Limits (Non-Root):** OS firewall management (`[B]`/`[C]`), per-process GPU VRAM (`[9]`), hardware MAC/`/proc/net/arp` reads (Android 10+), and raw `AF_PACKET` packet sniffing (`[D]`) are restricted by Android without root.
+
+---
+
 ## v2.5.3-linux (Linux Edition — Stable)
 - **Pushed / Released:** `2026-12-09T22:02:00Z` (UTC)
 - **Asset:** `NovaNET_linux_stable - 2.5.3.sh`

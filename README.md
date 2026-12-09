@@ -1,11 +1,12 @@
 # NovaNET - Network & Diagnostic Tool
 
-Zero-dependency **Windows 10/11** and **Linux** network configuration, diagnostics, local AI endpoint probing, and hardware/VRAM monitoring toolbox.
+Zero-dependency **Windows 10/11**, **Linux**, and **Android (APK)** network configuration, diagnostics, local AI endpoint probing, and hardware/VRAM monitoring toolbox.
 
 Developed by **SuperNova**
 
 ## Releases & Patch Notes
-Download the latest stable `.bat` (Windows) or `.sh` (Linux) release from the **[Releases](../../releases)** page, or view full version history and timestamps in **[CHANGELOG.md](CHANGELOG.md)**:
+Download the latest stable `.bat` (Windows), `.sh` (Linux), or `.apk` (Android) release from the **[Releases](../../releases)** page, or view full version history and timestamps in **[CHANGELOG.md](CHANGELOG.md)**:
+- **v2.5.3 Android Edition (Stable APK):** Native Kotlin + Jetpack Compose mobile app (`Android 8.0+`) featuring the neon dark NovaNET UI, `[1]` IP/Wi-Fi Info, `[2]` Device Specs & Battery Telemetry, `[3]` Active `/24` Subnet Sweeper + `[V]` Visual Topology Map + `[D]` Deep Host Fingerprinter (NBNS/mDNS/19-port banners) + `[W]` Wake-on-LAN, `[4]`–`[6]` Diagnostics / Cloudflare Speed Test / Live 24-Col Dual Latency & Throughput Graph, `[7]` & `[A]` Local AI Probe & LAN AI Sweep, `[8]` `TCP 52010` Peer Throughput (**wire-compatible with Windows & Linux NovaNET**), `[B]` Port Sweeper & TCP Listener, and `[F]` Favorites Vault.
 - **v2.5.3 Linux Edition (Stable):** Native Bash + Python 3 stdlib port with full `[1]`–`[D]` feature parity, cross-OS `TCP 52010` Windows↔Linux LAN throughput interop, shared `favorites.txt` format, auto-detected Wi-Fi power-save toggle, and `AF_PACKET` raw packet sniffer with bright-purple hostname resolution. Works on most mainstream Linux distros (see compatibility & exceptions below).
 - **v2.5.3 Windows (Latest Stable):** Adds `[V]` Visual ASCII Network Topology Map with device icons and `[T]` live tagging, `[D]` Nmap-style Deep Host Fingerprinter (NBNS, mDNS, ICMP TTL, 17-port service & SSH/HTTP banner grabs), `[D]` Packet Sniffer bright-purple IP→Hostname resolution, and full Favorites hostname sync/editing.
 - **v2.4.1 (Stable):** Replaces passive ARP with the Active `/24` Network Devices Sweeper (OUI lookup + Wake-on-LAN), adds persistent Favorites across target prompts, upgrades `[A]` into a Cloud + LAN AI Agent Watchdog, fixes stale GPU registry detection, standardizes submenu colors, and delivers major WMI/CIM/firewall speedups.
@@ -17,6 +18,14 @@ Download the latest stable `.bat` (Windows) or `.sh` (Linux) release from the **
 ### Windows Edition (`.bat`)
 - Windows 10 / 11 (Administrator privileges — auto-elevates via UAC)
 - No Python, Npcap/WinPcap, or external binaries required
+
+### Android Edition (`.apk`)
+- Android 8.0 (API 26) or newer — no root required.
+- **Google Play Protect Warning:** Because this APK is sideloaded directly from GitHub (not published on the Google Play Store), **Google Play Protect will block the installation by default**. When the Play Protect prompt appears, tap **More details** / **More options** → **Install anyway**.
+- **Android Sandbox Limitations (Non-Root):**
+  - `[9]` Per-process GPU VRAM monitoring, `[B]`/`[C]` OS firewall rule editing & rollback, and `[D]` raw `AF_PACKET` packet sniffing require root on Android and are omitted in the non-root build.
+  - Android 10+ restricts reading hardware MAC addresses and `/proc/net/arp`, so device discovery relies on active ICMP/TCP reachability, NBNS (`UDP 137`), mDNS (`UDP 5353`), and service banner fingerprinting.
+  - `[B]` TCP Port Listener binds unprivileged ports (`1025–65535`).
 
 ### Linux Edition (`.sh`)
 - Works out of the box on **most mainstream Linux distributions** (Kali, Ubuntu, Debian, Linux Mint, Fedora, Arch, Manjaro, Pop!_OS, Raspberry Pi OS, etc.) with Bash 4+, Python 3 (stdlib only), `iproute2` (`ip`/`ss`), `ping`, and `curl`.

@@ -1,5 +1,6 @@
 # Keep local dev/beta prototypes private on workstation
 *dev*.bat
 *_dev*
+*.apk
 *.tmp
 *.log
