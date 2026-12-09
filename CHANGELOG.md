@@ -4,6 +4,30 @@ All notable changes for each stable release of **NovaNET - Network & Diagnostic 
 
 ---
 
+## v2.5.3-linux (Linux Edition — Stable)
+- **Pushed / Released:** `2026-12-09T22:02:00Z` (UTC)
+- **Asset:** `NovaNET_linux_stable - 2.5.3.sh`
+
+### Highlights & Cross-Platform Parity
+- **Native Bash + Python 3 (Stdlib Only) Linux Port:** Full `[1]`–`[D]` module parity with Windows NovaNET `v2.5.3` using the identical ANSI TrueColor palette, single-key navigation, and persistent `~/NovaNET_Backups/favorites.txt` vault (with `$SUDO_USER` path resolution so favorites stay unified with or without `sudo`).
+- **Complete Module Suite:**
+  - `[1]` IP/MAC Adapter Info, `[2]` Hardware Specs & Storage (`lscpu`, `/proc/meminfo`, `lspci`, `lsblk`, thermal zones), `[3]` Active `/24` Network Devices Sweeper + `[V]` Visual ASCII Topology Map + `[D]` Deep Host Fingerprinter (NBNS/mDNS/TTL/17-port banner grab) + `[W]` Wake-on-LAN.
+  - `[4]` Network Troubleshooter with auto-detected Wi-Fi power-save toggle (`iw`), DNS flush (`resolvectl`), and `NetworkManager` restart.
+  - `[5]` Cloudflare Bandwidth Test, `[6]` Live 24-Col Dual ASCII Latency & NIC Throughput Monitor (direct `/dev/tty` non-blocking controls).
+  - `[7]` Local AI API / TTFT / Tok/s Probe, `[8]` LAN Link Speed & `TCP 52010` Peer Throughput Benchmark (**wire-compatible with Windows NovaNET**), `[9]` GPU & VRAM Monitor (`amdgpu` sysfs / `nvidia-smi` / `lspci`), `[A]` AI Agent & Socket Watchdog + LAN AI Sweep.
+  - `[B]` Advanced Firewall & Port Console (`ufw` / `iptables`, async Port Sweeper & TCP/UDP Listener), `[C]` Linux Network & `iptables-save` Restore Points, `[D]` `AF_PACKET` Raw IPv4 Packet Sniffer with bright-purple IP→Hostname resolution and direct `/dev/tty` live controls.
+
+### Linux Compatibility & Exceptions
+- **Works on most mainstream Linux distros:** Tested on Kali Linux and compatible with Ubuntu, Debian, Linux Mint, Fedora, Arch, Manjaro, Pop!_OS, and Raspberry Pi OS (requires Bash 4+, Python 3 stdlib, `iproute2`, `ping`, `curl`).
+- **Known Exceptions:**
+  - **Firewall `[B]` & Restore `[C]`:** Targets `ufw` with an `iptables` fallback; distros using `firewalld` (Fedora/RHEL/openSUSE) or pure `nftables` without `iptables-nft` may have limited firewall management.
+  - **Troubleshooter `[4]` Quick Repairs:** `[F]` DNS flush requires `systemd-resolved` (`resolvectl`), `[R]` requires `NetworkManager` (not `systemd-networkd`), and `[W]` Wi-Fi power-save requires `iw` + a supported wireless NIC.
+  - **GPU / VRAM Monitor `[9]`:** Full VRAM metrics require AMD (`amdgpu` sysfs) or NVIDIA (`nvidia-smi`); Intel iGPUs and VMs fall back to `lspci`.
+  - **Minimal / Embedded Distros (Alpine, OpenWrt):** Require installing `bash`, `python3`, `iproute2`, and `curl` first.
+  - **Android (Termux):** Standard and AI modules (`[1]`–`[8]`, `[A]`) run with `pkg install python curl iproute2`; root-only modules (`[B]` firewall, `[D]` `AF_PACKET` sniffing) require root.
+
+---
+
 ## v2.5.3 (Latest Stable)
 - **Pushed / Released:** `2026-12-09T21:24:50Z` (UTC)
 - **Asset:** `NovaNET_stable - 2.5.3.bat`
