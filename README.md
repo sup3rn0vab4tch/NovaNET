@@ -5,13 +5,18 @@ Zero-dependency **Windows 10/11**, **Linux**, and **Android (APK)** network conf
 Developed by **SuperNova**
 
 ## Releases & Patch Notes
-Download the latest stable `.bat` (Windows), `.sh` (Linux), or `.apk` (Android) release from the **[Releases](../../releases)** page, or view full version history and timestamps in **[CHANGELOG.md](CHANGELOG.md)**:
-- **v2.5.3 Android Edition (Stable APK):** Native Kotlin + Jetpack Compose mobile app (`Android 8.0+`) featuring the neon dark NovaNET UI, `[1]` IP/Wi-Fi Info, `[2]` Device Specs & Battery Telemetry, `[3]` Active `/24` Subnet Sweeper + `[V]` Visual Topology Map + `[D]` Deep Host Fingerprinter (NBNS/mDNS/19-port banners) + `[W]` Wake-on-LAN, `[4]`–`[6]` Diagnostics / Cloudflare Speed Test / Live 24-Col Dual Latency & Throughput Graph, `[7]` & `[A]` Local AI Probe & LAN AI Sweep, `[8]` `TCP 52010` Peer Throughput (**wire-compatible with Windows & Linux NovaNET**), `[B]` Port Sweeper & TCP Listener, and `[F]` Favorites Vault.
-- **v2.5.3 Linux Edition (Stable):** Native Bash + Python 3 stdlib port with full `[1]`–`[D]` feature parity, cross-OS `TCP 52010` Windows↔Linux LAN throughput interop, shared `favorites.txt` format, auto-detected Wi-Fi power-save toggle, and `AF_PACKET` raw packet sniffer with bright-purple hostname resolution. Works on most mainstream Linux distros (see compatibility & exceptions below).
-- **v2.5.3 Windows (Latest Stable):** Adds `[V]` Visual ASCII Network Topology Map with device icons and `[T]` live tagging, `[D]` Nmap-style Deep Host Fingerprinter (NBNS, mDNS, ICMP TTL, 17-port service & SSH/HTTP banner grabs), `[D]` Packet Sniffer bright-purple IP→Hostname resolution, and full Favorites hostname sync/editing.
-- **v2.4.1 (Stable):** Replaces passive ARP with the Active `/24` Network Devices Sweeper (OUI lookup + Wake-on-LAN), adds persistent Favorites across target prompts, upgrades `[A]` into a Cloud + LAN AI Agent Watchdog, fixes stale GPU registry detection, standardizes submenu colors, and delivers major WMI/CIM/firewall speedups.
-- **v2.3.0 (Stable):** Adds Local AI API/TTFT/Tok/s probe, LAN peer throughput & jitter tester, AMD GPU VRAM contention monitor, AI socket watchdog, and raw IPv4 packet sniffer (`SIO_RCVALL`).
-- **v2.1.0 (Stable):** Core IP/MAC, hardware specs, ARP scanner, network troubleshooter, bandwidth test, live latency monitor, firewall console, and restore point rollback.
+Download the latest stable `.bat` (Windows), `.sh` (Linux), or `.apk` (Android) release directly from `main` or the **[Releases](../../releases)** page, and view full version history with timestamps in **[CHANGELOG.md](CHANGELOG.md)**.
+
+### Latest Releases (`main` branch)
+- **v2.5.3 Windows (Latest Stable — `NovaNET_stable - 2.5.3.bat`):** Adds `[V]` Visual ASCII Network Topology Map with device icons and `[T]` live tagging, `[D]` Nmap-style Deep Host Fingerprinter (NBNS, mDNS, ICMP TTL, 17-port service & SSH/HTTP banner grabs), `[D]` Packet Sniffer bright-purple IP→Hostname resolution, and full Favorites hostname sync/editing.
+- **v2.5.3 Linux Edition (Stable — `NovaNET_linux_stable - 2.5.3.sh`):** Native Bash + Python 3 stdlib port with full `[1]`–`[D]` feature parity, cross-OS `TCP 52010` Windows↔Linux LAN throughput interop, shared `favorites.txt` format, auto-detected Wi-Fi power-save toggle, and `AF_PACKET` raw packet sniffer with bright-purple hostname resolution. Works on most mainstream Linux distros (see compatibility & exceptions below).
+- **v2.5.3 Android Edition (Stable — `NovaNET_android_stable - 2.5.3.apk`):** Native Kotlin + Jetpack Compose mobile app (`Android 8.0+`) featuring the neon dark NovaNET UI, `[1]` IP/Wi-Fi Info, `[2]` Device Specs & Battery Telemetry, `[3]` Active `/24` Subnet Sweeper + `[V]` Visual Topology Map + `[D]` Deep Host Fingerprinter (NBNS/mDNS/19-port banners) + `[W]` Wake-on-LAN, `[4]`–`[6]` Diagnostics / Cloudflare Speed Test / Live 24-Col Dual Latency & Throughput Graph, `[7]` & `[A]` Local AI Probe & LAN AI Sweep, `[8]` `TCP 52010` Peer Throughput (**wire-compatible with Windows & Linux NovaNET**), `[B]` Port Sweeper & TCP Listener, and `[F]` Favorites Vault.
+
+### Older / Archived Versions (`archive` branch & [Releases](../../releases))
+Previous stable builds are moved out of `main` into the **[`archive`](../../tree/archive)** branch (and remain downloadable on **[Releases](../../releases)**):
+- **v2.4.1 (Archived):** Replaces passive ARP with the Active `/24` Network Devices Sweeper (OUI lookup + Wake-on-LAN), adds persistent Favorites across target prompts, upgrades `[A]` into a Cloud + LAN AI Agent Watchdog, fixes stale GPU registry detection, standardizes submenu colors, and delivers major WMI/CIM/firewall speedups.
+- **v2.3.0 (Archived):** Adds Local AI API/TTFT/Tok/s probe, LAN peer throughput & jitter tester, AMD GPU VRAM contention monitor, AI socket watchdog, and raw IPv4 packet sniffer (`SIO_RCVALL`).
+- **v2.1.0 (Archived):** Core IP/MAC, hardware specs, ARP scanner, network troubleshooter, bandwidth test, live latency monitor, firewall console, and restore point rollback.
 
 ## Requirements
 
